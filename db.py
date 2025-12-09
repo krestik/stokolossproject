@@ -4,7 +4,7 @@ from psycopg2 import OperationalError
 DB_CONFIG = {
     'dbname': 'stokolos',
     'user': 'postgres',
-    'password': 'qsx12355600',
+    'password': '',
     'host': 'localhost',
     'port': '5432'
 }
