@@ -24,14 +24,14 @@
        <widget class="QLabel" name="label_logo_mini">
         <property name="minimumSize">
          <size>
-          <width>50</width>
+          <width>25</width>
           <height>50</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
           <width>50</width>
-          <height>50</height>
+          <height>150</height>
          </size>
         </property>
         <property name="text">
@@ -72,6 +72,16 @@
        </spacer>
       </item>
       <item>
+       <widget class="QLabel" name="label_fio">
+        <property name="text">
+         <string>Гость</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="btn_orders">
         <property name="minimumSize">
          <size>
@@ -80,7 +90,7 @@
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background-color: #7FFF00; border: 1px solid #999; border-radius: 4px;</string>
+         <string notr="true">background-color: #00FA9A; border: 1px solid #999; border-radius: 4px;</string>
         </property>
         <property name="text">
          <string>Заказы</string>
@@ -125,15 +135,6 @@
            <height>35</height>
           </size>
          </property>
-         <property name="font">
-          <font>
-           <family>Times New Roman</family>
-           <pointsize>-1</pointsize>
-          </font>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: #FFFFFF; border: 1px solid #999; padding: 5px;</string>
-         </property>
          <property name="placeholderText">
           <string>Введите текст для поиска...</string>
          </property>
@@ -146,15 +147,6 @@
            <width>200</width>
            <height>35</height>
           </size>
-         </property>
-         <property name="font">
-          <font>
-           <family>Times New Roman</family>
-           <pointsize>-1</pointsize>
-          </font>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: #FFFFFF; border: 1px solid #999; padding: 5px;</string>
          </property>
          <item>
           <property name="text">
@@ -180,15 +172,6 @@
            <width>200</width>
            <height>35</height>
           </size>
-         </property>
-         <property name="font">
-          <font>
-           <family>Times New Roman</family>
-           <pointsize>-1</pointsize>
-          </font>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: #FFFFFF; border: 1px solid #999; padding: 5px;</string>
          </property>
          <item>
           <property name="text">
@@ -265,7 +248,7 @@
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">background-color: #F0F0F0; border: 1px solid #999; border-radius: 4px;</string>
+         <string notr="true">background-color: #00FA9A; border: 1px solid #999; border-radius: 4px;</string>
         </property>
         <property name="text">
          <string>Добавить товар</string>

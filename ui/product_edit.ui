@@ -48,7 +48,7 @@
       <item>
        <widget class="QPushButton" name="btn_change_image">
         <property name="styleSheet">
-         <string notr="true">background-color: #7FFF00;</string>
+         <string notr="true">background-color: #00FA9A;</string>
         </property>
         <property name="text">
          <string>Изменить изображение</string>
@@ -222,7 +222,7 @@
         <item>
          <widget class="QPushButton" name="btn_delete">
           <property name="styleSheet">
-           <string notr="true">background-color: #FF6347; color: white;</string>
+           <string notr="true">background-color: #00FA9A;</string>
           </property>
           <property name="text">
            <string>Удалить товар</string>
@@ -231,6 +231,9 @@
         </item>
         <item>
          <widget class="QPushButton" name="btn_back">
+          <property name="styleSheet">
+           <string notr="true">background-color: #00FA9A;</string>
+          </property>
           <property name="text">
            <string>Назад</string>
           </property>

@@ -49,7 +49,7 @@
       <item>
        <widget class="QPushButton" name="btn_add">
         <property name="styleSheet">
-         <string notr="true">background-color: #7FFF00;</string>
+         <string notr="true">background-color: #00FA9A;</string>
         </property>
         <property name="text">
          <string>Создать заказ</string>
@@ -58,6 +58,9 @@
       </item>
       <item>
        <widget class="QPushButton" name="btn_back">
+        <property name="styleSheet">
+         <string notr="true">background-color: #00FA9A;</string>
+        </property>
         <property name="text">
          <string>Назад</string>
         </property>
@@ -67,6 +70,9 @@
     </item>
     <item>
      <widget class="QScrollArea" name="scrollArea">
+      <property name="styleSheet">
+       <string notr="true">border: none;</string>
+      </property>
       <property name="widgetResizable">
        <bool>true</bool>
       </property>
