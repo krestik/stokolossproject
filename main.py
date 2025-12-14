@@ -1,13 +1,11 @@
-import sys
 import os
-import shutil
-import psycopg2
 import random
-from datetime import datetime, timedelta
-from PyQt6 import QtWidgets, uic, QtGui, QtCore
-from PyQt6.QtWidgets import QMessageBox, QWidget, QLabel, QVBoxLayout, QHBoxLayout, QFileDialog, QFrame
+import shutil
+import sys
+from PyQt6 import QtWidgets, uic
 from PyQt6.QtCore import Qt, pyqtSignal, QDate
 from PyQt6.QtGui import QPixmap, QFont, QIcon
+from PyQt6.QtWidgets import QMessageBox, QWidget, QLabel, QVBoxLayout, QHBoxLayout, QFileDialog, QFrame
 from db import get_db_connection
 
 
@@ -19,6 +17,7 @@ class ProductWidget(QFrame):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.data = product_data
         self.is_admin = is_admin
+
         self.article = product_data[0]
         self.name = product_data[1]
         self.desc = product_data[2]
@@ -124,6 +123,7 @@ class ProductWidget(QFrame):
     def mousePressEvent(self, event):
         if self.is_admin: self.clicked.emit(self.article)
         super().mousePressEvent(event)
+
 
 class OrderWidget(QWidget):
     clicked = pyqtSignal(int)
@@ -264,13 +264,24 @@ class ProductEditWindow(QtWidgets.QMainWindow):
         self.label_image.setPixmap(QPixmap(p).scaled(300, 200, Qt.AspectRatioMode.KeepAspectRatio))
 
     def choose_image(self):
-        fp, _ = QFileDialog.getOpenFileName(self, "Выбрать", "", "Images (*.png *.jpg)")
-        if fp:
-            fn = os.path.basename(fp)
-            dest = os.path.join(os.path.dirname(__file__), 'resources', fn)
-            shutil.copy(fp, dest)
-            self.current_image_path = fn
-            self.update_image()
+        try:
+            fp, _ = QFileDialog.getOpenFileName(self, "Выбрать", "", "Images (*.png *.jpg)")
+            if fp:
+                fn = os.path.basename(fp)
+                dest_dir = os.path.join(os.path.dirname(__file__), 'resources')
+
+                if not os.path.exists(dest_dir):
+                    os.makedirs(dest_dir)
+
+                dest = os.path.join(dest_dir, fn)
+
+                if os.path.abspath(fp) != os.path.abspath(dest):
+                    shutil.copy(fp, dest)
+
+                self.current_image_path = fn
+                self.update_image()
+        except Exception as e:
+            QMessageBox.critical(self, "Ошибка фото", str(e))
 
     def save(self):
         art = self.line_article.text().strip()
@@ -359,11 +370,8 @@ class OrderEditWindow(QtWidgets.QMainWindow):
     def load_refs(self):
         conn = get_db_connection();
         cur = conn.cursor()
-
         cur.execute("SELECT * FROM OrderStatus")
-        for r in cur.fetchall():
-            self.stats.append(r[0])
-            self.combo_status.addItem(r[1])
+        for r in cur.fetchall(): self.stats.append(r[0]); self.combo_status.addItem(r[1])
 
         cur.execute("SELECT * FROM PickupPoint")
         for r in cur.fetchall(): self.points.append(r[0]); self.combo_point.addItem(r[1])
@@ -451,7 +459,6 @@ class OrderEditWindow(QtWidgets.QMainWindow):
     def save(self):
         if not self.stats or not self.points: return
 
-        # ЗАЩИТА ОТ ВЫЛЕТА ПО ИНДЕКСУ
         idx = self.combo_status.currentIndex()
         if idx < 0 or idx >= len(self.stats): return
 
