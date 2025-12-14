@@ -59,7 +59,7 @@
       <item>
        <widget class="QPushButton" name="btn_back">
         <property name="styleSheet">
-         <string notr="true">background-color: #00FA9A;</string>
+         <string notr="true">background-color: #7FFF00;</string>
         </property>
         <property name="text">
          <string>Назад</string>

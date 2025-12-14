@@ -27,7 +27,7 @@
        </font>
       </property>
       <property name="text">
-       <string>Заказ</string>
+       <string>Заказы</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignCenter</set>
@@ -95,8 +95,6 @@
       </property>
      </spacer>
     </item>
-
-    <!-- ПАНЕЛЬ ДОБАВЛЕНИЯ ТОВАРА -->
     <item>
      <widget class="QGroupBox" name="groupBox">
       <property name="title">
@@ -123,7 +121,7 @@
        <item>
         <widget class="QPushButton" name="btn_add_item">
          <property name="styleSheet">
-          <string notr="true">background-color: #00FA9A;</string>
+          <string notr="true">background-color: #7FFF00;</string>
          </property>
          <property name="text">
           <string>+</string>
@@ -133,7 +131,6 @@
       </layout>
      </widget>
     </item>
-
     <item>
      <widget class="QLabel" name="label_products">
       <property name="text">
@@ -156,7 +153,7 @@
     <item>
      <widget class="QPushButton" name="btn_del_item">
       <property name="styleSheet">
-       <string notr="true">background-color: #00FA9A;</string>
+       <string notr="true">background-color: #7FFF00;</string>
       </property>
       <property name="text">
        <string>Удалить выбранный товар из списка</string>
